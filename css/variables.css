@@ -1,0 +1,36 @@
+/* ============================================================
+   variables.css – Tokens de design · 
+   FinControl · Paloma Ferreira
+   ============================================================ */
+
+:root {
+  /* ── Paleta  ── */
+  --Azul-escuro:    #0c0566;
+  --rosa-medio:     #05093b;
+  --rosa-vivo:      #E91E8C;
+  --rosa-claro:     #FCE4EC;
+  --rosa-pastel:    #FFF0F5;
+  --rosa-hover:     #FFD6E7;
+
+  /* ── Feedback – cores funcionais (não mudar!) ── */
+  --verde:          #1B7A4E;
+  --verde-fundo:    #D4F0E2;
+  --vermelho:       #B71C1C;
+  --vermelho-fundo: #FDECEA;
+  --amarelo:        #92610A;
+  --amarelo-fundo:  #FFF3CD;
+  --laranja:        #C84B00;
+  --laranja-fundo:  #FFE5CC;
+
+  /* ── Neutros quentes ── */
+  --cinza1:   #FFF5F8;
+  --cinza2:   #F3D9E4;
+  --cinza3:   #B07090;
+  --texto:    #3D0C22;
+  --branco:   #FFFFFF;
+
+  /* ── Forma ── */
+  --radius:    14px;
+  --shadow:    0 4px 24px rgba(139, 26, 74, .10);
+  --shadow-lg: 0 8px 40px rgba(139, 26, 74, .18);
+}

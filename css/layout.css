@@ -1,0 +1,72 @@
+/* ============================================================
+   layout.css – Sidebar, topbar, área principal
+   FinControl · Paloma Ferreira
+   ============================================================ */
+
+.sidebar {
+  position: fixed; top: 0; left: 0;
+  width: 220px; height: 100vh;
+  background: linear-gradient(160deg, var(--Azul-escuro) 0%, #5C0F30 100%);
+  display: flex; flex-direction: column;
+  z-index: 100;
+  box-shadow: 4px 0 24px rgba(139,26,74,.25);
+}
+.sidebar-logo {
+  padding: 28px 24px 22px;
+  border-bottom: 1px solid rgba(255,255,255,.10);
+  position: relative;
+}
+.logo-icon { font-size: 28px; margin-bottom: 6px; }
+.logo-text {
+  font-family: 'Playfair Display', serif;
+  font-weight: 800; font-size: 22px;
+  color: var(--branco); letter-spacing: -.3px;
+}
+.logo-sub {
+  font-size: 10px; color: rgba(255,255,255,.45);
+  letter-spacing: 1.5px; text-transform: uppercase; margin-top: 3px;
+}
+.nav { padding: 20px 12px; flex: 1; }
+.nav-label {
+  font-size: 9px; color: rgba(255,255,255,.3);
+  letter-spacing: 1.5px; text-transform: uppercase;
+  padding: 0 12px; margin-bottom: 10px; margin-top: 6px;
+}
+.nav-item {
+  display: flex; align-items: center; gap: 11px;
+  padding: 12px 14px; border-radius: 10px;
+  color: rgba(255,255,255,.55); font-size: 13.5px; font-weight: 500;
+  cursor: pointer; transition: all .2s; margin-bottom: 3px;
+}
+.nav-item:hover { background: rgba(255,255,255,.09); color: var(--branco); }
+.nav-item.active { background: rgba(255,255,255,.15); color: var(--branco); box-shadow: inset 3px 0 0 #FFB3D1; }
+.nav-item .icon  { font-size: 17px; width: 22px; text-align: center; }
+.sidebar-footer {
+  padding: 16px 22px; border-top: 1px solid rgba(255,255,255,.08);
+  font-size: 11px; color: rgba(255,255,255,.25);
+  color: var(--rosa-claro); 
+  font-weight: 600;
+  text-align: center;
+  letter-spacing: 0.5px;
+}
+
+/* ── Topbar ── */
+.topbar {
+  background: var(--branco);
+  border-bottom: 2px solid var(--cinza2);
+  padding: 0 32px; height: 66px;
+  display: flex; align-items: center; justify-content: space-between;
+  position: sticky; top: 0; z-index: 50;
+  box-shadow: 0 2px 12px rgba(139,26,74,.06);
+}
+.topbar-title {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700; font-size: 20px; color: var(--rosa-escuro);
+}
+.topbar-right { display: flex; align-items: center; gap: 12px; }
+
+/* ── Main / Content ── */
+.main { margin-left: 220px; min-height: 100vh; }
+.content { padding: 28px 32px; }
+.page { display: none; }
+.page.active { display: block; }

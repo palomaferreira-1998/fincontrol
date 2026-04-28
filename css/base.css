@@ -1,0 +1,101 @@
+/* ============================================================
+   base.css – Reset, botões, badges, toast
+   FinControl · Paloma Ferreira
+   ============================================================ */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: var(--cinza1);
+  color: var(--texto);
+  min-height: 100vh;
+}
+
+/* ── Botões ── */
+.btn {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 9px 20px; border-radius: 50px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 13px; font-weight: 700;
+  border: none; cursor: pointer; transition: all .2s;
+}
+.btn-primary {
+  background: linear-gradient(135deg, var(--rosa-vivo), var(--rosa-medio));
+  color: var(--branco);
+  box-shadow: 0 4px 14px rgba(233,30,140,.3);
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(233,30,140,.4); }
+.btn-outline { background: var(--branco); color: var(--rosa-medio); border: 2px solid var(--rosa-claro); }
+.btn-outline:hover { border-color: var(--rosa-medio); background: var(--rosa-pastel); }
+.btn-danger  { background: var(--vermelho-fundo); color: var(--vermelho); border: none; }
+.btn-danger:hover  { background: #FBBDBD; }
+.btn-warning { background: var(--amarelo-fundo); color: var(--amarelo); border: none; }
+.btn-warning:hover { background: #FDDFA0; }
+.btn-info    { background: var(--cinza2); color: var(--rosa-escuro); border: none; }
+.btn-info:hover    { background: var(--rosa-claro); }
+.btn-success { background: var(--verde-fundo); color: var(--verde); border: none; }
+.btn-success:hover { background: #B2E8CE; }
+.btn-sm { padding: 5px 12px; font-size: 12px; border-radius: 50px; }
+
+/* ── Badges de status ── */
+.badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 5px 12px; border-radius: 50px;
+  font-size: 11px; font-weight: 700;
+  white-space: nowrap;
+}
+.badge-pago     { background: var(--verde-fundo);    color: var(--verde); }
+.badge-vencido  { background: var(--vermelho-fundo); color: var(--vermelho); }
+.badge-pendente { background: var(--amarelo-fundo);  color: var(--amarelo); }
+.badge-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+
+/* ── Badges de dias ── */
+.dias-badge { font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 50px; display: inline-flex; align-items: center; justify-content: center; white-space: nowrap; }
+.dias-ok      { background: var(--verde-fundo);    color: var(--verde); }
+.dias-urgente { background: var(--amarelo-fundo);  color: var(--amarelo); }
+.dias-vencido { background: var(--vermelho-fundo); color: var(--vermelho); }
+.dias-pago    { background: var(--cinza2);         color: var(--cinza3); }
+
+.valor-pagar   { font-weight: 700; color: var(--vermelho); }
+.valor-receber { font-weight: 700; color: var(--verde); }
+
+/* ── Toast ── */
+.toast {
+  position: fixed; bottom: 28px; right: 28px;
+  background: linear-gradient(135deg, var(--rosa-escuro), #5C0F30);
+  color: var(--branco);
+  padding: 13px 22px; border-radius: 50px;
+  font-size: 13px; font-weight: 600;
+  box-shadow: var(--shadow-lg); z-index: 9999;
+  transform: translateY(80px); opacity: 0;
+  transition: all .35s cubic-bezier(.34,1.56,.64,1);
+  pointer-events: none;
+}
+.toast.show { transform: none; opacity: 1; }
+
+/* ── Estado vazio ── */
+.empty-state { padding: 48px; text-align: center; color: var(--cinza3); }
+.empty-state .emoji { font-size: 42px; margin-bottom: 12px; }
+.empty-state p { font-size: 14px; }
+
+/* ── Responsivo ── */
+@media (max-width: 900px) {
+  .sidebar { width: 62px; }
+  .logo-text,.logo-sub,.logo-icon,.nav-item span,.nav-label,.sidebar-footer { display: none; }
+  .main { margin-left: 62px; }
+  .cards-grid  { grid-template-columns: 1fr 1fr; }
+  .charts-grid { grid-template-columns: 1fr; }
+}
+
+/* Garante que o conteúdo de cada célula da tabela não quebre linha */
+table td {
+  white-space: nowrap;
+  vertical-align: middle; /* Mantém tudo alinhado ao centro verticalmente */
+  padding: 12px 8px;      /* Garante um espaçamento confortável */
+}
+
+/* Se quiser que a descrição (que costuma ser maior) também não quebre */
+.descricao-celula {
+  white-space: nowrap;
+}

@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FinControl – Contas a Pagar e Receber</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+
+<!-- ══ SIDEBAR ══════════════════════════════════════════════════ -->
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-text">FinControl</div>
+    <div class="logo-sub">Gestão Financeira</div>
+  </div>
+  <nav class="nav">
+    <div class="nav-label">Menu</div>
+    <div class="nav-item active" onclick="app.goPage('dashboard',this)">
+      <span class="icon">📊</span><span>Dashboard</span>
+    </div>
+    <div class="nav-item" onclick="app.goPage('pagar',this)">
+      <span class="icon">💸</span><span>Contas a Pagar</span>
+    </div>
+    <div class="nav-item" onclick="app.goPage('receber',this)">
+      <span class="icon">📥</span><span>Contas a Receber</span>
+    </div>
+  </nav>
+  <div class="sidebar-footer">✨ Paloma Ferreira ✨</div>
+</aside>
+
+<!-- ══ MAIN ══════════════════════════════════════════════════════ -->
+<div class="main">
+  <header class="topbar">
+    <div class="topbar-title" id="page-title">Dashboard</div>
+    <div class="topbar-right">
+      <button class="btn btn-primary" onclick="app.openModal()">✨ Nova Conta</button>
+    </div>
+  </header>
+
+  <!-- ── DASHBOARD ── -->
+  <div class="page active" id="page-dashboard">
+    <div class="content">
+      <div class="cards-grid" id="cards-grid"></div>
+      <div class="charts-grid">
+        <div class="chart-box">
+          <div class="chart-title">💸 Pagar vs 📥 Receber</div>
+          <canvas id="chartBar" height="200"></canvas>
+        </div>
+        <div class="chart-box">
+          <div class="chart-title">‼️ Status Geral das Contas</div>
+          <canvas id="chartDoughnut" height="200"></canvas>
+        </div>
+      </div>
+      <div class="section">
+        <div class="section-header">
+          <div class="section-title">⚠️ Alertas – Vencimentos nos próximos 7 dias</div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr>
+              <th>Descrição</th><th>Tipo</th><th>Vencimento</th><th>Valor</th><th>Dias</th>
+            </tr></thead>
+            <tbody id="alertas-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── CONTAS A PAGAR ── -->
+  <div class="page" id="page-pagar">
+    <div class="content">
+      <div class="section">
+        <div class="section-header">
+          <div class="section-title">💸 Contas a Pagar</div>
+        </div>
+        <div class="filters" id="filters-pagar">
+          <span class="filter-label">Filtrar:</span>
+          <button class="filter-btn active"     onclick="app.filtrar('pagar','todos',this)">Todas</button>
+          <button class="filter-btn f-pendente" onclick="app.filtrar('pagar','Pendente',this)">🟡 Pendente</button>
+          <button class="filter-btn f-vencido"  onclick="app.filtrar('pagar','Vencido',this)">🔴 Vencido</button>
+          <button class="filter-btn f-pago"     onclick="app.filtrar('pagar','Pago',this)">✅ Pago</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr>
+              <th>Descrição</th><th>Categoria</th><th>Fornecedor</th>
+              <th>Vencimento</th><th>Valor</th><th>Status</th><th>Dias</th><th>Anexo</th><th>Ações</th>
+            </tr></thead>
+            <tbody id="tbody-pagar"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── CONTAS A RECEBER ── -->
+  <div class="page" id="page-receber">
+    <div class="content">
+      <div class="section">
+        <div class="section-header">
+          <div class="section-title">📥 Contas a Receber</div>
+        </div>
+        <div class="filters" id="filters-receber">
+          <span class="filter-label">Filtrar:</span>
+          <button class="filter-btn active"     onclick="app.filtrar('receber','todos',this)">Todas</button>
+          <button class="filter-btn f-pendente" onclick="app.filtrar('receber','Pendente',this)">🟡 Pendente</button>
+          <button class="filter-btn f-vencido"  onclick="app.filtrar('receber','Em atraso',this)">🔴 Em atraso</button>
+          <button class="filter-btn f-pago"     onclick="app.filtrar('receber','Recebido',this)">✅ Recebido</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr>
+              <th>Cliente</th><th>Descrição</th><th>Categoria</th>
+              <th>Vencimento</th><th>Valor</th><th>Status</th><th>Dias</th><th>Anexo</th><th>Ações</th>
+            </tr></thead>
+            <tbody id="tbody-receber"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MODAL: CADASTRO / EDIÇÃO ═════════════════════════════════ -->
+<div class="modal-overlay" id="modal-overlay" onclick="app.closeModalOutside(event)">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="modal-title">✨ Nova Conta</div>
+      <button class="modal-close" onclick="app.closeModal()">✕</button>
+    </div>
+
+    <div class="modal-body">
+      <!-- Seletor Pagar / Receber -->
+      <div class="tipo-tabs">
+        <button id="tab-pagar"   class="tipo-tab active" onclick="app.setTipo('pagar')">💸 A Pagar</button>
+        <button id="tab-receber" class="tipo-tab"        onclick="app.setTipo('receber')">📥 A Receber</button>
+      </div>
+
+      <div class="form-grid">
+        <!-- Dados principais -->
+        <div class="form-section-title">📋 Dados da Conta</div>
+
+        <div class="form-group full">
+          <label>Descrição *</label>
+          <input id="f-desc" type="text" placeholder="Ex: Aluguel, Conta de Luz, Consultoria...">
+        </div>
+        <div class="form-group">
+          <label id="lbl-forn">Fornecedor *</label>
+          <input id="f-forn" type="text" placeholder="Nome do fornecedor">
+        </div>
+        <div class="form-group">
+          <label>Categoria *</label>
+          <select id="f-cat">
+            <option value="">Selecione...</option>
+            <option>Moradia</option><option>Serviços</option><option>Tecnologia</option>
+            <option>Alimentação</option><option>Transporte</option><option>Saúde</option>
+            <option>Educação</option><option>Marketing</option><option>RH</option>
+            <option>Suprimentos</option><option>Consultoria</option><option>Freelance</option>
+            <option>Seguros</option><option>Outros</option>
+          </select>
+        </div>
+
+        <!-- Data e valor -->
+        <div class="form-section-title">💰 Valores e Prazo</div>
+
+        <div class="form-group">
+          <label>Vencimento *</label>
+          <input id="f-venc" type="date">
+        </div>
+        <div class="form-group">
+          <label>Valor (R$) *</label>
+          <input id="f-valor" type="number" placeholder="0,00" step="0.01" min="0">
+        </div>
+        <div class="form-group full">
+          <label>Observações</label>
+          <textarea id="f-obs" placeholder="Anotações, número de NF, número de parcela..."></textarea>
+        </div>
+
+        <!-- Anexo -->
+        <div class="form-section-title">📎 Boleto / Comprovante</div>
+
+        <div class="form-group full">
+          <div class="anexo-area" id="anexo-drop-area" onclick="document.getElementById('input-anexo-form').click()">
+            <div class="icone">📎</div>
+            <p>Clique para anexar boleto ou comprovante</p>
+            <p style="font-size:10px;margin-top:4px">PDF, JPG ou PNG · máx 5MB</p>
+          </div>
+          <input type="file" id="input-anexo-form" accept=".pdf,.jpg,.jpeg,.png"
+            style="display:none" onchange="app.onAnexoFormChange(this)">
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="app.closeModal()">Cancelar</button>
+      <button class="btn btn-primary" id="btn-salvar" onclick="app.salvarConta()">✨ Salvar Conta</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MODAL: VISUALIZAR ANEXO ══════════════════════════════════ -->
+<div class="modal-overlay" id="modal-anexo-view" onclick="if(event.target===this)app.closeAnexoModal()">
+  <div class="modal modal-sm">
+    <div class="modal-header">
+      <div class="modal-title" id="anexo-modal-titulo">Anexo</div>
+      <button class="modal-close" onclick="app.closeAnexoModal()">✕</button>
+    </div>
+    <div class="modal-body" id="anexo-modal-corpo"></div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="app.closeAnexoModal()">Fechar</button>
+      <button class="btn btn-primary" id="btn-download-anexo">⬇️ Download</button>
+    </div>
+  </div>
+</div>
+
+<!-- Input oculto para anexar direto da tabela -->
+<input type="file" id="input-anexo-tabela" accept=".pdf,.jpg,.jpeg,.png"
+  style="display:none" onchange="app.onAnexoTabelaChange(this)">
+
+<!-- Toast de notificação -->
+<div class="toast" id="toast"></div>
+
+<!-- Scripts -->
+<script type="module" src="js/app.js"></script>
+
+</script>
+</body>
+</html>
